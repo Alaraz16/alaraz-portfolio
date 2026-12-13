@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+
+private_uploads/
+
+.vscode/
+*.log
