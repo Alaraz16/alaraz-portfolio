@@ -1,4 +1,3 @@
-```php
 <?php
 
 function theme_bootstrap_script(): void
