@@ -1,6 +1,5 @@
 ```php
 <?php
-declare(strict_types=1);
 
 function theme_bootstrap_script(): void
 {
@@ -31,10 +30,7 @@ function logo_pull_cord(string $context = 'public', bool $includeTheme = false):
 {
     $isAdmin = $context === 'admin';
 
-    $target = $isAdmin
-        ? '/'
-        : '/admin/login.php';
-
+    $target = $isAdmin ? '/' : '/admin/login.php';
     $label = $isAdmin ? 'HOME' : 'ADMIN ONLY';
     ?>
     <div class="logo-cord-cluster<?= $includeTheme ? ' login-header-cluster' : '' ?>" data-context="<?= $isAdmin ? 'admin' : 'public' ?>">
@@ -51,4 +47,3 @@ function logo_pull_cord(string $context = 'public', bool $includeTheme = false):
     </div>
     <?php
 }
-```
