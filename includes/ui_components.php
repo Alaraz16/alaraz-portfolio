@@ -1,3 +1,4 @@
+```php
 <?php
 declare(strict_types=1);
 
@@ -29,13 +30,15 @@ function theme_switch(): void
 function logo_pull_cord(string $context = 'public', bool $includeTheme = false): void
 {
     $isAdmin = $context === 'admin';
+
     $target = $isAdmin
-        ? '/appdevalaraz/alaraz/'
-        : '/appdevalaraz/alaraz/admin/login.php';
+        ? '/'
+        : '/admin/login.php';
+
     $label = $isAdmin ? 'HOME' : 'ADMIN ONLY';
     ?>
     <div class="logo-cord-cluster<?= $includeTheme ? ' login-header-cluster' : '' ?>" data-context="<?= $isAdmin ? 'admin' : 'public' ?>">
-        <a class="wordmark logo-pull-anchor" href="<?= $isAdmin ? '/appdevalaraz/alaraz/' : '#home' ?>" aria-label="<?= $isAdmin ? 'Return to public portfolio' : 'Home' ?>">E<span>.</span></a>
+        <a class="wordmark logo-pull-anchor" href="<?= $isAdmin ? '/' : '#home' ?>" aria-label="<?= $isAdmin ? 'Return to public portfolio' : 'Home' ?>">E<span>.</span></a>
         <div class="pull-cord" data-pull-cord data-target="<?= e($target) ?>" data-label="<?= e($label) ?>">
             <span class="pull-cord-line" aria-hidden="true"></span>
             <button class="pull-cord-handle" type="button" aria-label="<?= e($label) ?>: pull down to navigate">
@@ -48,3 +51,4 @@ function logo_pull_cord(string $context = 'public', bool $includeTheme = false):
     </div>
     <?php
 }
+```
