@@ -23,7 +23,8 @@ admin_header('Dashboard');
 <section class="dashboard-grid">
     <article class="panel profile-preview">
         <div class="panel-heading"><div><p class="eyebrow">PROFILE OVERVIEW</p><h2><?= e($person['full_name'] ?? 'Personal profile') ?></h2></div>
-            <?php if (!empty($person['profile_image'])): ?><img class="dashboard-avatar" src="../<?= e($person['profile_image']) ?>" alt="Profile image"><?php else: ?><span class="dashboard-avatar avatar-initials">EA</span><?php endif; ?>
+            <?php $dashboardProfileUrl = uploaded_file_url($person['profile_image'] ?? null, '..'); ?>
+            <?php if ($dashboardProfileUrl): ?><img class="dashboard-avatar" src="<?= e($dashboardProfileUrl) ?>" alt="Profile image"><?php else: ?><span class="dashboard-avatar avatar-initials">EA</span><?php endif; ?>
         </div>
         <p><?= e($person['professional_title'] ?? 'Add your professional title.') ?></p>
         <?php if (!empty($person['course'])): ?><div class="profile-meta"><span><?= e($person['course']) ?></span><?php if (!empty($person['section'])): ?><span><?= e($person['section']) ?></span><?php endif; ?></div><?php endif; ?>

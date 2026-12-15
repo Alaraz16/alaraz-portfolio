@@ -96,7 +96,8 @@ admin_header('Personal profile');
         <label class="full-width">Professional interests <span class="field-hint">Optional; leave blank until you want to share them</span><textarea name="professional_interests" rows="4" maxlength="5000"><?= e($values['professional_interests'] ?? '') ?></textarea></label>
         <label class="full-width">Profile image <span class="field-hint">JPG, JPEG, PNG, GIF, or WEBP · up to <?= e(upload_limit_label()) ?></span><input type="file" name="profile_image" accept=".jpg,.jpeg,.png,.gif,.webp" data-upload-input data-max-bytes="<?= PORTFOLIO_MAX_UPLOAD_BYTES ?>"><span class="upload-file-info" aria-live="polite"></span></label>
     </div>
-    <?php if ($values['profile_image']): ?><p class="current-image">Current image: <img src="../<?= e($values['profile_image']) ?>" alt="Current profile"></p><?php endif; ?>
+    <?php $profilePreviewUrl = uploaded_file_url($values['profile_image'] ?: null, '..'); ?>
+    <?php if ($profilePreviewUrl): ?><p class="current-image">Current image: <img src="<?= e($profilePreviewUrl) ?>" alt="Current profile"></p><?php endif; ?>
     <button class="admin-button" type="submit">Save profile <span>→</span></button>
 </form>
 <?php admin_footer(); ?>

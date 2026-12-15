@@ -1,8 +1,15 @@
 .env
 .env.*
 !.env.example
+.portfolio-db.local.json
 
 private_uploads/
 
 .vscode/
 *.log
+
+# Local database credentials
+/config/local_database_config.php
+
+# Local compressed database backups
+*.sql.gz

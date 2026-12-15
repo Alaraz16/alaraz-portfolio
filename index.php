@@ -211,7 +211,9 @@ $firstName = explode(' ', trim($person['full_name']))[0] ?: 'Portfolio';
         <div class="hero-art" data-reveal="scale-in">
             <div class="image-frame">
                 <?php if (!empty($person['profile_image'])): ?>
-                    <img src="<?= e($person['profile_image']) ?>" alt="<?= e($person['full_name']) ?>">
+                    <?php $profileImageUrl = uploaded_file_url($person['profile_image']); ?>
+                    <?php if ($profileImageUrl): ?><img src="<?= e($profileImageUrl) ?>" alt="<?= e($person['full_name']) ?>">
+                    <?php else: ?><div class="portrait-placeholder"><span><?= e(strtoupper(substr($firstName, 0, 1))) ?></span></div><?php endif; ?>
                 <?php else: ?>
                     <div class="portrait-placeholder"><span><?= e(strtoupper(substr($firstName, 0, 1))) ?></span></div>
                 <?php endif; ?>
@@ -280,7 +282,8 @@ $firstName = explode(' ', trim($person['full_name']))[0] ?: 'Portfolio';
                 <?php foreach ($projects as $index => $project): ?>
                     <article class="project-card" data-reveal="scale-in">
                         <a class="project-image" href="<?= $project['project_url'] ? e($project['project_url']) : '#contact' ?>" <?= $project['project_url'] ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
-                            <?php if ($project['project_image']): ?><img src="<?= e($project['project_image']) ?>" alt="<?= e($project['project_title']) ?>" loading="lazy">
+                            <?php $projectImageUrl = uploaded_file_url($project['project_image']); ?>
+                            <?php if ($projectImageUrl): ?><img src="<?= e($projectImageUrl) ?>" alt="<?= e($project['project_title']) ?>" loading="lazy">
                             <?php else: ?><div class="project-placeholder placeholder-<?= ($index % 3) + 1 ?>"><span>PROJECT<br><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span></div><?php endif; ?>
                             <span class="project-arrow">↗</span>
                         </a>

@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+.portfolio-db.local.json
 node_modules
 vendor
 coverage
