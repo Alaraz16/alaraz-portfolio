@@ -1,13 +1,18 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/local_database_config.php';
-try {
-    load_local_database_config();
-} catch (RuntimeException $exception) {
-    error_log('Local database configuration failed: ' . $exception->getMessage());
-    http_response_code(500);
-    exit('Database configuration failed. Please check the local configuration.');
+$localConfigurationPath = __DIR__ . '/local_database_config.php';
+if (is_file($localConfigurationPath) && is_readable($localConfigurationPath)) {
+    require_once $localConfigurationPath;
+    if (function_exists('load_local_database_config')) {
+        try {
+            load_local_database_config();
+        } catch (RuntimeException $exception) {
+            error_log('Local database configuration failed: ' . $exception->getMessage());
+            http_response_code(500);
+            exit('Database configuration failed. Please check the local configuration.');
+        }
+    }
 }
 
 $databaseEnvironmentNames = [
